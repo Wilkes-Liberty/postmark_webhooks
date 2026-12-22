@@ -1,0 +1,19 @@
+# Normalize line endings and improve diffs.
+* text=auto eol=lf
+*.php text diff=php
+*.module text diff=php
+*.install text diff=php
+*.inc text diff=php
+*.yml text
+*.md  text diff=markdown
+
+# Exclude CI and contributor files from the drupal.org release package and
+# Composer dist archives. Tests stay in the package on purpose: the published
+# package job (docs/published-package-verification.md) installs the
+# drupal.org archive and runs the test suite it ships.
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/.gitlab-ci.yml     export-ignore
+/.github            export-ignore
+/changelog.d        export-ignore
+/CONTRIBUTING.md    export-ignore
