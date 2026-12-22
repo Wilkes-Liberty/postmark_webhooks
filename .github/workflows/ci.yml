@@ -263,7 +263,7 @@ jobs:
           )"
           test "$ran" -ge 10 || { echo "::error::Expected at least 10 MCP tool tests to run, got ${ran}"; exit 1; }
 
-  # Risk-based driver coverage for #3621226. PostgreSQL remains the 9-job
+  # Risk-based driver coverage for #3621226. PostgreSQL remains the 5-job
   # kernel matrix above. These jobs run the same suite, including upgrades,
   # concurrent intake, privacy, retention and query-plan assertions.
   database:
