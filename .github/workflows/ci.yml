@@ -44,32 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Advertised composer floor: Drupal 10.6 / PHP 8.3.
-          - name: d10.6-php8.3
-            drupal: '10.6.*'
-            php: '8.3'
-            mailer: ''
-            audit: true
-          - name: d10.6-php8.3-mailer-1.6
-            drupal: '10.6.*'
-            php: '8.3'
-            mailer: '1.6.2'
-            audit: true
-          - name: d10.6-php8.4-mailer-2.0
-            drupal: '10.6.*'
-            php: '8.4'
-            mailer: '2.0.2'
-            audit: true
-          - name: d11.3-php8.3
-            drupal: '11.3.*'
-            php: '8.3'
-            mailer: ''
-            audit: true
-          - name: d11.3-php8.5-mailer-2.0
-            drupal: '11.3.*'
-            php: '8.5'
-            mailer: '2.0.2'
-            audit: true
+          # Advertised composer floor: Drupal 11.4 / PHP 8.3.
           - name: d11.4-php8.3
             drupal: '11.4.*'
             php: '8.3'
@@ -82,6 +57,17 @@ jobs:
             audit: true
           - name: d11.4-php8.5-mailer-2.0
             drupal: '11.4.*'
+            php: '8.5'
+            mailer: '2.0.2'
+            audit: true
+          # Current Drupal 11 minor.
+          - name: d11.5-php8.5
+            drupal: '11.5.*'
+            php: '8.5'
+            mailer: ''
+            audit: true
+          - name: d11.5-php8.5-mailer-2.0
+            drupal: '11.5.*'
             php: '8.5'
             mailer: '2.0.2'
             audit: true
@@ -209,8 +195,8 @@ jobs:
           python3 "$GITHUB_WORKSPACE/tests/fixtures/subdirectory-http.py" /tmp/postmark-ci http://127.0.0.1:8890
 
   # Optional postmark_webhooks_mcp submodule (#3624443). Tool API and MCP
-  # Sentinel support Drupal 10.6 and 11.3 and later, and neither declares
-  # Drupal 12, so these jobs stay on the supported MCP range.
+  # Sentinel do not both declare Drupal 12, so these jobs stay on the Drupal
+  # 11 floor (11.4) and the current 11 minor.
   mcp:
     name: ${{ matrix.name }}
     needs: changes
@@ -220,14 +206,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: mcp-d10.6-php8.3
-            drupal: '10.6.*'
-            php: '8.3'
-          - name: mcp-d11.3-php8.3
-            drupal: '11.3.*'
-            php: '8.3'
-          - name: mcp-d11.4-php8.5
+          - name: mcp-d11.4-php8.3
             drupal: '11.4.*'
+            php: '8.3'
+          - name: mcp-d11.5-php8.5
+            drupal: '11.5.*'
             php: '8.5'
     services:
       postgres:
@@ -292,23 +275,23 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: mysql-8.4-d10.6-php8.3
-            drupal: '10.6.*'
+          - name: mysql-8.4-d11.4-php8.3
+            drupal: '11.4.*'
             php: '8.3'
             image: mysql:8.4
             health: mysqladmin ping -h 127.0.0.1 -uroot -pdrupal --silent
-          - name: mysql-8.4-d11.4-php8.5
-            drupal: '11.4.*'
+          - name: mysql-8.4-d11.5-php8.5
+            drupal: '11.5.*'
             php: '8.5'
             image: mysql:8.4
             health: mysqladmin ping -h 127.0.0.1 -uroot -pdrupal --silent
-          - name: mariadb-10.11-d10.6-php8.3
-            drupal: '10.6.*'
+          - name: mariadb-10.11-d11.4-php8.3
+            drupal: '11.4.*'
             php: '8.3'
             image: mariadb:10.11
             health: healthcheck.sh --connect --innodb_initialized
-          - name: mariadb-10.11-d11.4-php8.5
-            drupal: '11.4.*'
+          - name: mariadb-10.11-d11.5-php8.5
+            drupal: '11.5.*'
             php: '8.5'
             image: mariadb:10.11
             health: healthcheck.sh --connect --innodb_initialized
@@ -424,11 +407,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: sqlite-d10.6-php8.3
-            drupal: '10.6.*'
-            php: '8.3'
-          - name: sqlite-d11.4-php8.5
+          - name: sqlite-d11.4-php8.3
             drupal: '11.4.*'
+            php: '8.3'
+          - name: sqlite-d11.5-php8.5
+            drupal: '11.5.*'
             php: '8.5'
     env:
       SIMPLETEST_DB: sqlite://localhost//tmp/postmark-sqlite/site.sqlite

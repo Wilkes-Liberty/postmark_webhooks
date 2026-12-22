@@ -2,13 +2,14 @@
 
 ## Supported CI matrix (issue #3621225)
 
-Verified against upstream lifecycle on 2026-09-06:
+Verified against upstream lifecycle on 2026-12-21:
 
-- Drupal 10.6.x is the oldest Drupal 10 branch still receiving security coverage.
-- Drupal 11.3.x is security-supported through 2026-12-16.
-- Drupal 11.4.x is the current Drupal 11 minor.
-- PHP 8.3 is the module floor. PHP 8.5 is current and is supported by Drupal 11.3
-  and 11.4. Drupal 10.6 supports PHP 8.3 and 8.4, not 8.5.
+- Drupal 10.6.x and 11.3.x reached end of life on 2026-12-11 and are no longer
+  claimed.
+- Drupal 11.4.x is the oldest supported Drupal 11 minor and the module floor.
+- Drupal 11.5.x is the current Drupal 11 minor.
+- PHP 8.3 is the module floor. PHP 8.5 is current and is supported by Drupal 11.4
+  and 11.5.
 
 Each job installs an isolated Composer fixture, records the resolved PHP, Drupal
 core, Drush and optional Mailer Plus versions in the GitHub Actions summary, then
@@ -23,22 +24,18 @@ for each run, not from this file.
 
 | Job | Drupal | PHP | Mailer Plus | Audit |
 | --- | --- | --- | --- | --- |
-| d10.6-php8.3 | 10.6.* | 8.3 | none | yes |
-| d10.6-php8.3-mailer-1.6 | 10.6.* | 8.3 | 1.6.2 | yes |
-| d10.6-php8.4-mailer-2.0 | 10.6.* | 8.4 | 2.0.2 | yes |
-| d11.3-php8.3 | 11.3.* | 8.3 | none | yes |
-| d11.3-php8.5-mailer-2.0 | 11.3.* | 8.5 | 2.0.2 | yes |
 | d11.4-php8.3 | 11.4.* | 8.3 | none | yes |
 | d11.4-php8.5-mailer-1.6 | 11.4.* | 8.5 | 1.6.2 | yes |
 | d11.4-php8.5-mailer-2.0 | 11.4.* | 8.5 | 2.0.2 | yes |
+| d11.5-php8.5 | 11.5.* | 8.5 | none | yes |
+| d11.5-php8.5-mailer-2.0 | 11.5.* | 8.5 | 2.0.2 | yes |
 
 Mailer Plus 1.6.2 and 2.0.2 both declare Drupal `^10.3 || ^11`. 1.6.2 is the latest
 1.6 release; 2.0.2 is the latest 2.x release as of this check. The matrix keeps
-both lines on the oldest live Drupal 10 branch and on current Drupal 11.4, and
-runs 2.x on 11.3. It is not a full Drupal × PHP × mailer Cartesian product.
+both lines on the Drupal 11.4 floor and runs 2.x on current Drupal 11.5. It is not a full Drupal × PHP × mailer Cartesian product.
 
-The advertised range is `^10.6 || ^11.3 || ^12`. Drupal 10.3 is past upstream
-security support and is no longer a claimed floor. There is no GitHub Drupal 12
+The advertised range is `^11.4 || ^12`. Drupal 10.6 and 11.3 are past upstream
+security support and are no longer claimed. There is no GitHub Drupal 12
 job: 12 is still a moving target, and Mailer Plus and MCP Sentinel have not
 declared it. The Drupal.org GitLab pipeline exposes next-major as a manual job.
 
@@ -66,7 +63,7 @@ Claro coverage for labels, associated instructions, field-level errors, status
 regions, CSRF and confirmation Cancel/destructive controls is in
 [accessibility-verification.md](accessibility-verification.md). That document
 also records remaining live screen-reader and zoom limits. PostgreSQL 16 remains the default matrix. MySQL 8.4, MariaDB
-10.11 and SQLite run on Drupal 10.6/PHP 8.3 and Drupal 11.4/PHP 8.5; see
+10.11 and SQLite run on Drupal 11.4/PHP 8.3 and Drupal 11.5/PHP 8.5; see
 [database-verification.md](database-verification.md). The Drupal.org archive
 is verified separately; see
 [published-package-verification.md](published-package-verification.md). Live

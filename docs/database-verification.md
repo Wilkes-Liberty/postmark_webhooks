@@ -1,18 +1,18 @@
 # Database driver verification
 
 Issue #3621226. PostgreSQL 16 remains the default CI matrix from #3621225.
-MySQL, MariaDB and SQLite run a risk-based pair: Drupal 10.6 / PHP 8.3 and
-Drupal 11.4 / PHP 8.5. Exact resolved database versions are written to each
+MySQL, MariaDB and SQLite run a risk-based pair: Drupal 11.4 / PHP 8.3 and
+Drupal 11.5 / PHP 8.5. Exact resolved database versions are written to each
 job's Actions summary.
 
 | Job | Engine | Drupal | PHP |
 | --- | --- | --- | --- |
-| mysql-8.4-d10.6-php8.3 | MySQL 8.4 | 10.6.* | 8.3 |
-| mysql-8.4-d11.4-php8.5 | MySQL 8.4 | 11.4.* | 8.5 |
-| mariadb-10.11-d10.6-php8.3 | MariaDB 10.11 | 10.6.* | 8.3 |
-| mariadb-10.11-d11.4-php8.5 | MariaDB 10.11 | 11.4.* | 8.5 |
-| sqlite-d10.6-php8.3 | SQLite | 10.6.* | 8.3 |
-| sqlite-d11.4-php8.5 | SQLite | 11.4.* | 8.5 |
+| mysql-8.4-d11.4-php8.3 | MySQL 8.4 | 11.4.* | 8.3 |
+| mysql-8.4-d11.5-php8.5 | MySQL 8.4 | 11.5.* | 8.5 |
+| mariadb-10.11-d11.4-php8.3 | MariaDB 10.11 | 11.4.* | 8.3 |
+| mariadb-10.11-d11.5-php8.5 | MariaDB 10.11 | 11.5.* | 8.5 |
+| sqlite-d11.4-php8.3 | SQLite | 11.4.* | 8.3 |
+| sqlite-d11.5-php8.5 | SQLite | 11.5.* | 8.5 |
 
 Each of those jobs runs the kernel/HTTP suite (fresh install, alpha upgrades
 with 251 retained rows and resumed batches, concurrent identical and distinct
