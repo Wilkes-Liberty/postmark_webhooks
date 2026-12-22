@@ -122,7 +122,7 @@ final class Reconciliation {
       $transaction->rollBack();
       throw $exception;
     }
-    unset($transaction);
+    $transaction->commitOrRelease();
     return $this->progress($job);
   }
 

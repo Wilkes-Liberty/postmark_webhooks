@@ -109,7 +109,7 @@ final class SuppressionInspector {
       $transaction->rollBack();
       throw $exception;
     }
-    unset($transaction);
+    $transaction->commitOrRelease();
   }
 
   /**

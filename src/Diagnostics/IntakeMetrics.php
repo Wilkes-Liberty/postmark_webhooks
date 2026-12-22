@@ -31,7 +31,7 @@ final class IntakeMetrics {
       $transaction->rollBack();
       return FALSE;
     }
-    unset($transaction);
+    $transaction->commitOrRelease();
     return TRUE;
   }
 
