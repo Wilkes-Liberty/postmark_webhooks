@@ -78,7 +78,7 @@ final class SuppressionStore {
     $transaction = $this->database->startTransaction();
     try {
       $this->database->insert('postmark_suppression')->fields($row)->execute();
-      unset($transaction);
+      $transaction->commitOrRelease();
       return TRUE;
     }
     catch (IntegrityConstraintViolationException $exception) {

@@ -112,6 +112,7 @@ class PostmarkWebhookController extends ControllerBase {
     // Use a savepoint when called inside another transaction.
     // PostgreSQL must roll back a unique violation before any further query.
     $transaction = $database->startTransaction();
+    $rolled_back = FALSE;
     try {
       $event = [
         'occurred' => $occurred,
@@ -144,6 +145,7 @@ class PostmarkWebhookController extends ControllerBase {
     }
     catch (IntegrityConstraintViolationException $exception) {
       $transaction->rollBack();
+      $rolled_back = TRUE;
       // A different constraint failure is not a successful webhook delivery.
       $exists = $database->select('postmark_events', 'pe')
         ->fields('pe', ['eid'])
@@ -157,6 +159,9 @@ class PostmarkWebhookController extends ControllerBase {
     catch (\Throwable $exception) {
       $transaction->rollBack();
       throw $exception;
+    }
+    if (!$rolled_back) {
+      $transaction->commitOrRelease();
     }
     unset($transaction);
 

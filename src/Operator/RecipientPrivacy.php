@@ -82,7 +82,7 @@ final class RecipientPrivacy {
       $transaction->rollBack();
       throw $exception;
     }
-    unset($transaction);
+    $transaction->commitOrRelease();
     return $count;
   }
 

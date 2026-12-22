@@ -11,9 +11,9 @@ use Symfony\Component\Yaml\Yaml;
 /**
  * The declared Drupal range must keep the supported floors and include 12.
  *
- * The advertised floor moves from ^10.3 || ^11 to ^10.6 || ^11.3 so the
- * Drupal 12 claim is not attached to an EOL minor. Adding || ^12 must not
- * reopen 10.5 or 11.2. Optional submodules whose dependencies have not
+ * The advertised floor is ^11.4: Drupal 10.6 and 11.3 reached end of life
+ * on 2026-12-11. Adding || ^12 must not reopen 10.x or 11.3. Optional
+ * submodules whose dependencies have not
  * declared 12 must not claim it on their own.
  *
  * @group postmark_webhooks
@@ -24,7 +24,7 @@ final class CoreVersionRequirementTest extends TestCase {
    * Composer and the main info file must declare the same range.
    */
   public function testMainModuleDeclaresTheSupportedRange(): void {
-    $expected = '^10.6 || ^11.3 || ^12';
+    $expected = '^11.4 || ^12';
     $this->assertSame($expected, $this->infoRequirement('postmark_webhooks.info.yml'));
     $this->assertSame($expected, $this->composerCoreConstraint());
   }
@@ -34,7 +34,7 @@ final class CoreVersionRequirementTest extends TestCase {
    */
   public function testReconcileSubmoduleDeclaresDrupal12(): void {
     $this->assertSame(
-      '^10.6 || ^11.3 || ^12',
+      '^11.4 || ^12',
       $this->infoRequirement('modules/postmark_webhooks_reconcile/postmark_webhooks_reconcile.info.yml'),
     );
   }
@@ -44,7 +44,7 @@ final class CoreVersionRequirementTest extends TestCase {
    */
   public function testMcpSubmoduleDoesNotClaimDrupal12(): void {
     $this->assertSame(
-      '^10.6 || ^11.3',
+      '^11.4',
       $this->infoRequirement('modules/postmark_webhooks_mcp/postmark_webhooks_mcp.info.yml'),
     );
   }
@@ -54,7 +54,7 @@ final class CoreVersionRequirementTest extends TestCase {
    */
   public function testMailerSubmoduleDoesNotClaimDrupal12(): void {
     $this->assertSame(
-      '^10.6 || ^11.3',
+      '^11.4',
       $this->infoRequirement('modules/postmark_webhooks_mailer/postmark_webhooks_mailer.info.yml'),
     );
   }
@@ -63,8 +63,8 @@ final class CoreVersionRequirementTest extends TestCase {
    * Test modules must enable on the same core as the module they exercise.
    */
   public function testShippedTestModulesMatchTheirParents(): void {
-    $with12 = '^10.6 || ^11.3 || ^12';
-    $without12 = '^10.6 || ^11.3';
+    $with12 = '^11.4 || ^12';
+    $without12 = '^11.4';
     $this->assertSame($with12, $this->infoRequirement('tests/modules/postmark_webhooks_test/postmark_webhooks_test.info.yml'));
     $this->assertSame($with12, $this->infoRequirement('tests/modules/postmark_health_alert_test/postmark_health_alert_test.info.yml'));
     $this->assertSame($with12, $this->infoRequirement('tests/modules/postmark_integration_test/postmark_integration_test.info.yml'));
@@ -78,10 +78,9 @@ final class CoreVersionRequirementTest extends TestCase {
    */
   public function testConstraintKeepsFloorsAndIncludesDrupal12(): void {
     $constraint = $this->composerCoreConstraint();
-    $this->assertTrue(Semver::satisfies('10.6.0', $constraint));
-    $this->assertFalse(Semver::satisfies('10.5.99', $constraint));
-    $this->assertTrue(Semver::satisfies('11.3.0', $constraint));
-    $this->assertFalse(Semver::satisfies('11.2.99', $constraint));
+    $this->assertFalse(Semver::satisfies('10.6.99', $constraint));
+    $this->assertTrue(Semver::satisfies('11.4.0', $constraint));
+    $this->assertFalse(Semver::satisfies('11.3.99', $constraint));
     $this->assertTrue(Semver::satisfies('12.0.0', $constraint));
     $this->assertFalse(Semver::satisfies('13.0.0', $constraint));
   }

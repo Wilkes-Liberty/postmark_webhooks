@@ -5,7 +5,7 @@ Drupal mail to addresses that bounced or complained. This module does not send
 mail. Pair it with [Postmark](https://www.drupal.org/project/postmark) or another
 mail backend that uses Drupal's mail manager.
 
-Requires PHP 8.3 or later and Drupal 10.6, 11.3, or 12. The module appears in the
+Requires PHP 8.3 or later and Drupal 11.4 or later, including Drupal 12. The module appears in the
 **Chronicle** package group on the Extend page.
 
 Installation, alpha1 and alpha2 upgrades, interruption recovery and
@@ -485,8 +485,8 @@ prevents further sending; the adapter emits no duplicate suppression log. Allowe
 messages are checked again after rendering because processors can add recipients.
 Within that final check, duplicate To/Cc/Bcc addresses are evaluated once.
 
-CI tests Mailer Plus 1.6.2 and 2.0.2 on Drupal 10.6 and 11.4, Mailer Plus 2.0.2
-on Drupal 11.3, and the core receiver without either optional dependency on each
+CI tests Mailer Plus 1.6.2 and 2.0.2 on Drupal 11.4, Mailer Plus 2.0.2
+on Drupal 11.5, and the core receiver without either optional dependency on each
 supported branch. Integration tests use
 real native and compatibility processing with a capture-only transport. They
 assert blocked messages never execute transport and allowed headers are retained.
@@ -560,7 +560,7 @@ and [server identity](https://postmarkapp.com/developer/api/server-api).
 [Tool API](https://www.drupal.org/project/tool) plugins so an operator or a
 governed agent can ask about this module over MCP. It depends on Tool API and
 [MCP Sentinel](https://www.drupal.org/project/mcp_sentinel) and requires Drupal
-10.6 or 11.3 and later; it does not declare Drupal 12 because MCP Sentinel
+11.4 or later; it does not declare Drupal 12 because MCP Sentinel
 has not declared it and Tool API is `^10.5 || ^11`. The base module does not
 depend on either.
 
@@ -628,9 +628,9 @@ SIMPLETEST_BASE_URL=http://127.0.0.1:8888 SIMPLETEST_DB=pgsql://user:password@lo
 
 For HTTP tests, start a disposable site server from the Drupal web root with
 `PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8888 -t . .ht.router.php`. CI runs
-this server and the full suite on Drupal 10.6, 11.3 and 11.4 with PostgreSQL 16.
-MySQL 8.4, MariaDB 10.11 and SQLite run the same suite on Drupal 10.6/PHP 8.3
-and Drupal 11.4/PHP 8.5.
+this server and the full suite on Drupal 11.4 and 11.5 with PostgreSQL 16.
+MySQL 8.4, MariaDB 10.11 and SQLite run the same suite on Drupal 11.4/PHP 8.3
+and Drupal 11.5/PHP 8.5.
 See [docs/integration-verification.md](docs/integration-verification.md),
 [docs/accessibility-verification.md](docs/accessibility-verification.md),
 [docs/database-verification.md](docs/database-verification.md),

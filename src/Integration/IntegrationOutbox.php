@@ -47,6 +47,7 @@ final class IntegrationOutbox {
     }
     $now = $this->time->getCurrentTime();
     $transaction = $this->database->startTransaction();
+    $rolled_back = FALSE;
     try {
       $this->database->insert('postmark_integration_outbox')->fields([
         'fingerprint' => $event->fingerprint(),
@@ -63,6 +64,10 @@ final class IntegrationOutbox {
     }
     catch (IntegrityConstraintViolationException $exception) {
       $transaction->rollBack();
+      $rolled_back = TRUE;
+    }
+    if (!$rolled_back) {
+      $transaction->commitOrRelease();
     }
     unset($transaction);
   }

@@ -134,7 +134,7 @@ class PostmarkIntegrationOutboxTest extends KernelTestBase {
     $outbox->enqueue($event);
     $outbox->enqueue($event);
     $count = (int) $database->select('postmark_integration_outbox')->countQuery()->execute()->fetchField();
-    unset($transaction);
+    $transaction->commitOrRelease();
     $this->assertSame(1, $count);
   }
 
