@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-22
+
+### Changed
+- Release packages no longer include CI configuration or `CONTRIBUTING.md`.
+  Tests still ship so the published package can be verified as installed.
+
+### Fixed
+- The Postmark Webhooks health findings are back on the status report. They
+  lived in a procedural `hook_requirements()` marked
+  `#[LegacyRequirementsHook]`, which Drupal 11.3 and later never call. They now
+  come from a `hook_runtime_requirements()` implementation, and the Drupal 10
+  severity fallback is gone.
+
 ## [1.4.0] - 2026-12-22
 
 ### Changed
