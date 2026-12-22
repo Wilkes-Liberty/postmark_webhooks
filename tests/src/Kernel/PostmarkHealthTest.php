@@ -146,24 +146,17 @@ class PostmarkHealthTest extends KernelTestBase {
   }
 
   /**
-   * The status report uses RequirementSeverity on 11.2+ and integers on 10.6.
+   * The status report collects the health findings through the runtime hook.
    *
-   * Drupal 12 removes REQUIREMENT_*. This fails if the hook still names those
-   * constants, or if a severity is neither the enum nor an int.
+   * Drupal 11.3 and later skip a procedural hook_requirements() marked
+   * #[LegacyRequirementsHook], so this goes through the module handler.
    */
   public function testStatusReportUsesCurrentSeverityType(): void {
-    $loaded = $this->container->get('module_handler')->loadInclude('postmark_webhooks', 'install');
-    $this->assertNotFalse($loaded);
-    $requirements = postmark_webhooks_requirements('runtime');
+    $module_handler = $this->container->get('module_handler');
+    $this->assertTrue($module_handler->hasImplementations('runtime_requirements', 'postmark_webhooks'));
+    $requirements = $module_handler->invoke('postmark_webhooks', 'runtime_requirements');
     $this->assertArrayHasKey('postmark_webhooks_health', $requirements);
-    $severity = $requirements['postmark_webhooks_health']['severity'];
-    if (enum_exists(RequirementSeverity::class)) {
-      $this->assertInstanceOf(RequirementSeverity::class, $severity);
-    }
-    else {
-      $this->assertIsInt($severity);
-    }
-    $this->assertSame([], postmark_webhooks_requirements('install'));
+    $this->assertInstanceOf(RequirementSeverity::class, $requirements['postmark_webhooks_health']['severity']);
   }
 
   /**
