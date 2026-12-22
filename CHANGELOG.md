@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-22
+
+### Changed
+- Requires Drupal 11.4 or later. Drupal 10.6 and 11.3 reached end of life upstream on 2026-12-11; earlier releases of this module remain available for sites still on them. Database transactions now commit explicitly with `commitOrRelease()`, so Drupal 11.5 no longer reports a deprecation on each write.
+
 ## [1.3.1] - 2026-11-06
 
 ### Tests
