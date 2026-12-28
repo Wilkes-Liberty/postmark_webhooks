@@ -8,8 +8,8 @@ use Drupal\Core\Logger\RfcLoggerTrait;
 use Drupal\Core\Site\Settings;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\postmark_webhooks\Controller\PostmarkWebhookController;
+use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\ConnectException;
-use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Psr7\Request as PsrRequest;
 use GuzzleHttp\Psr7\Response as PsrResponse;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -102,7 +102,7 @@ class PostmarkOutboxErrorSummaryTest extends KernelTestBase {
    * An HTTP client error whose message quotes the whole request.
    */
   public static function httpUnauthorized(): \Throwable {
-    return new RequestException(
+    return new BadResponseException(
       'Client error: `POST https://crm.invalid/hook?token=SECRET-7Q&email=private.person%40example.com` resulted in a `401 Unauthorized` response',
       new PsrRequest('POST', 'https://crm.invalid/hook?token=SECRET-7Q&email=private.person%40example.com'),
       new PsrResponse(401),
@@ -120,7 +120,7 @@ class PostmarkOutboxErrorSummaryTest extends KernelTestBase {
    * A subscriber that wraps the HTTP error in its own exception.
    */
   public static function wrappedServerError(): \Throwable {
-    $inner = new RequestException(
+    $inner = new BadResponseException(
       'Server error: `POST https://crm.invalid/hook?token=SECRET-7Q` resulted in a `503 Service Unavailable` response',
       new PsrRequest('POST', 'https://crm.invalid/hook?token=SECRET-7Q'),
       new PsrResponse(503),
@@ -155,7 +155,7 @@ class PostmarkOutboxErrorSummaryTest extends KernelTestBase {
     return [
       'url, token, encoded mailbox, status' => [
         'httpUnauthorized',
-        'class=RequestException; status=401; reason=http_client_error',
+        'class=BadResponseException; status=401; reason=http_client_error',
       ],
       'plain mailbox, bearer and basic values' => [
         'headersAndMailbox',

@@ -1,0 +1,6 @@
+# Symfony Mailer 2 and its Mailer Override submodule.
+%^symfony_mailer_requirements without a #\[LegacyRequirementsHook\] attribute is deprecated %
+%^mailer_override_module_implements_alter without a #\[LegacyModuleImplementsAlter\] attribute is deprecated %
+%^Using @EntityType annotation for plugin with ID mailer_(?:transport|policy) is deprecated %
+%^Providing template_preprocess_email(?:_wrap)?\(\) is deprecated %
+%^user_load_by_mail\(\) is deprecated in drupal:11\.4\.0 %

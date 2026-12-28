@@ -8,7 +8,7 @@ use Drupal\Tests\BrowserTestBase;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Verifies Claro operator-form labels, errors, status and confirmation.
+ * Verifies admin theme operator-form labels, errors, status and confirmation.
  *
  * @group postmark_webhooks
  */
@@ -23,12 +23,23 @@ class PostmarkOperatorAccessibilityTest extends BrowserTestBase {
   /**
    * {@inheritdoc}
    */
-  protected $defaultTheme = 'claro';
+  protected $defaultTheme = 'default_admin';
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp(): void {
+    // Default Admin replaced Claro in Drupal 11.5.
+    if (version_compare(\Drupal::VERSION, '11.5', '<')) {
+      $this->defaultTheme = 'claro';
+    }
+    parent::setUp();
+  }
 
   /**
    * Settings, preview, inspector, timeline and export keep labels and help.
    */
-  public function testReadOnlyOperatorFormsInClaro(): void {
+  public function testReadOnlyOperatorFormsInAdminTheme(): void {
     $this->container->get('postmark_webhooks.suppression_store')->record([
       'event_type' => 'Bounce',
       'bounce_type' => 'HardBounce',
@@ -161,7 +172,7 @@ class PostmarkOperatorAccessibilityTest extends BrowserTestBase {
   /**
    * Recovery and erasure keep CSRF, cancel and destructive confirmation.
    */
-  public function testDestructiveConfirmationInClaro(): void {
+  public function testDestructiveConfirmationInAdminTheme(): void {
     $database = $this->container->get('database');
     $this->container->get('postmark_webhooks.suppression_store')->record([
       'event_type' => 'Bounce',
@@ -214,7 +225,7 @@ class PostmarkOperatorAccessibilityTest extends BrowserTestBase {
   }
 
   /**
-   * Asserts operator help is associated with the form in Claro.
+   * Asserts operator help is associated with the form in the admin theme.
    */
   private function assertOperatorShell(string $help_id): void {
     $this->assertSession()->elementExists('css', 'form.postmark-webhooks-operator');
