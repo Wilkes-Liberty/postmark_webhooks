@@ -1,5 +1,6 @@
 services:
   postmark_mailer_test.transport_factory:
     class: Drupal\postmark_mailer_test\CaptureFactory
+    arguments: ['@state']
     tags:
       - { name: mailer.transport_factory }

@@ -7,8 +7,8 @@
 .postmark-webhooks-operator select,
 .postmark-webhooks-operator textarea {
   box-sizing: border-box;
-  max-width: 100%;
   min-width: 0;
+  max-width: 100%;
 }
 
 .postmark-webhooks-operator details,

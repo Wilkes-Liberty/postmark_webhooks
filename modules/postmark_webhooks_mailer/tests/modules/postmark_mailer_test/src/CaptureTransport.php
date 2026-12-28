@@ -2,6 +2,7 @@
 
 namespace Drupal\postmark_mailer_test;
 
+use Drupal\Core\State\StateInterface;
 use Symfony\Component\Mailer\SentMessage;
 use Symfony\Component\Mailer\Transport\AbstractTransport;
 
@@ -11,13 +12,19 @@ use Symfony\Component\Mailer\Transport\AbstractTransport;
 final class CaptureTransport extends AbstractTransport {
 
   /**
+   * Constructs the test double with the capture store.
+   */
+  public function __construct(private readonly StateInterface $state) {
+    parent::__construct();
+  }
+
+  /**
    * {@inheritdoc}
    */
   protected function doSend(SentMessage $message): void {
-    $state = \Drupal::state();
-    $messages = $state->get('postmark_mailer_test.messages', []);
+    $messages = $this->state->get('postmark_mailer_test.messages', []);
     $messages[] = $message->getOriginalMessage();
-    $state->set('postmark_mailer_test.messages', $messages);
+    $this->state->set('postmark_mailer_test.messages', $messages);
   }
 
   /**

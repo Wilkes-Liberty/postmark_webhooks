@@ -31,6 +31,12 @@
         "php": ">=8.3",
         "drupal/core": "^11.4 || ^12"
     },
+    "require-dev": {
+        "drupal/mcp_sentinel": "^2.22",
+        "drupal/symfony_mailer": "^1.6 || ^2.0",
+        "drupal/tool": "^1.0.0-beta8",
+        "drush/drush": "^13"
+    },
     "suggest": {
         "drupal/audit_chain": "Optional tamper-evident copy of operator export, erasure and recovery audits (soft dependency)."
     }

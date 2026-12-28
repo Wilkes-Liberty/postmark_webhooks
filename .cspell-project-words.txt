@@ -1,0 +1,21 @@
+# Project terminology and the encoded test credential fixture.
+cerda
+cooldown
+drupalcode
+exfiltration
+fromdate
+hardbounce
+initialisation
+inspectable
+lookback
+mymodule
+nlcjpw
+pathlib
+pkill
+pmwh
+postmarkapp
+reactivations
+summarised
+todate
+unconfigured
+updatedb
