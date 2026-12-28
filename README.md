@@ -137,8 +137,8 @@ run `drush updatedb -y` and `drush cache:rebuild`. Alpha2 sites run updates
 ## Upgrading from 1.0.0-alpha1
 
 Back up the database and `settings.php`, update the package, then run
-`drush updatedb -y` and `drush cache:rebuild`. Updates 10002 and 10006 process
-250 rows per batch and resume if interrupted. There is no supported downgrade:
+`drush updatedb -y` and `drush cache:rebuild`. Updates 10002, 10006 and
+10008 process 250 rows per batch and resume if interrupted. There is no supported downgrade:
 roll back by restoring the pre-upgrade dump with the previous package files.
 
 The upgrade preserves retained event rows and backfills durable suppression

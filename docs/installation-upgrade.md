@@ -189,11 +189,10 @@ Recipient export streams 250-row pages and is audited. Protect the download.
 
 `tests/fixtures/verify-installation-docs.sh` follows these commands on
 disposable SQLite sites under `/tmp/postmark-*`. It Composer-requires the
-published `^1.0` package, enables the module, rebuilds caches and checks
+published `^1.4` package, enables the module, rebuilds caches and checks
 diagnostics, then repeats from 1.0.0-alpha1 through `drush updatedb` and
-asserts schema version 10007. Do not point it at production. It prints no
+asserts schema version 10008 or later. Do not point it at production. It prints no
 secrets.
 
 A prior walkthrough on Drupal 11.4 / PHP 8.5 / SQLite used published
-1.0.0-alpha2 and finished at schema 10006. After 1.0.0 is on the registry,
-the same script installs `^1.0` and expects 10007.
+1.0.0-alpha2 and finished at schema 10006.

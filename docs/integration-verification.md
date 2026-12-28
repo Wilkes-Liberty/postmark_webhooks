@@ -36,7 +36,7 @@ both lines on the Drupal 11.4 floor and runs 2.x on current Drupal 11.5. It is n
 
 The advertised range is `^11.4 || ^12`. Drupal 10.6 and 11.3 are past upstream
 security support and are no longer claimed. There is no GitHub Drupal 12
-job: 12 is still a moving target, and Mailer Plus and MCP Sentinel have not
+job: 12 is still a moving target, and Mailer Plus and Tool API have not
 declared it. The Drupal.org GitLab pipeline exposes next-major as a manual job.
 
 ## Fixture contents
