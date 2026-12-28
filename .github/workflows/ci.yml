@@ -194,8 +194,8 @@ jobs:
           fi
           python3 "$GITHUB_WORKSPACE/tests/fixtures/subdirectory-http.py" /tmp/postmark-ci http://127.0.0.1:8890
 
-  # Optional postmark_webhooks_mcp submodule (#3624443). Tool API and MCP
-  # Sentinel do not both declare Drupal 12, so these jobs stay on the Drupal
+  # Optional postmark_webhooks_mcp submodule (#3624443). Tool API
+  # does not declare Drupal 12, so these jobs stay on the Drupal
   # 11 floor (11.4) and the current 11 minor.
   mcp:
     name: ${{ matrix.name }}
