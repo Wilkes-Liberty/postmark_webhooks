@@ -15,7 +15,7 @@ restore-based rollback are in
 ## Installation and configuration
 
 ```sh
-composer require drupal/postmark_webhooks:^1.2
+composer require drupal/postmark_webhooks:^1.4
 drush en postmark_webhooks
 ```
 
@@ -108,7 +108,7 @@ Configure suppression and retention at
 
 ## Upgrading from 1.1.0
 
-Back up the database, `composer require drupal/postmark_webhooks:^1.2`, then
+Back up the database, `composer require drupal/postmark_webhooks:^1.4`, then
 run `drush updatedb -y` and `drush cache:rebuild`. Update 10008 rewrites stored
 integration outbox errors into a fixed-format summary. There is no schema
 change. Enable `postmark_webhooks_mcp` only if you use Tool API and MCP
@@ -116,28 +116,29 @@ Sentinel.
 
 ## Upgrading from 1.0.1
 
-Back up the database, `composer require drupal/postmark_webhooks:^1.0`, then
-run `drush cache:rebuild`. There is no new update hook. Enable
+Back up the database, `composer require drupal/postmark_webhooks:^1.4`, then
+run `drush updatedb -y` and `drush cache:rebuild`. Update 10008 rewrites stored
+integration outbox errors into a fixed-format summary. Enable
 `drupal/audit_chain` separately if you want the optional operator-audit
 dual-write.
 
 ## Upgrading from 1.0.0
 
-Back up the database, `composer require drupal/postmark_webhooks:^1.0`, then
+Back up the database, `composer require drupal/postmark_webhooks:^1.4`, then
 run `drush updatedb -y` and `drush cache:rebuild`. Drupal 11 sites that
 failed update 10007 on 1.0.0 can complete that update on 1.0.1 or later.
 
 ## Upgrading from 1.0.0-alpha2
 
-Back up the database, `composer require drupal/postmark_webhooks:^1.0`, then
-run `drush updatedb -y` and `drush cache:rebuild`. Alpha2 sites run update
-10007. Optional features stay off until configured.
+Back up the database, `composer require drupal/postmark_webhooks:^1.4`, then
+run `drush updatedb -y` and `drush cache:rebuild`. Alpha2 sites run updates
+10007 and 10008. Optional features stay off until configured.
 
 ## Upgrading from 1.0.0-alpha1
 
 Back up the database and `settings.php`, update the package, then run
-`drush updatedb -y` and `drush cache:rebuild`. Updates 10002 and 10006 process
-250 rows per batch and resume if interrupted. There is no supported downgrade:
+`drush updatedb -y` and `drush cache:rebuild`. Updates 10002, 10006 and
+10008 process 250 rows per batch and resume if interrupted. There is no supported downgrade:
 roll back by restoring the pre-upgrade dump with the previous package files.
 
 The upgrade preserves retained event rows and backfills durable suppression
@@ -560,9 +561,8 @@ and [server identity](https://postmarkapp.com/developer/api/server-api).
 [Tool API](https://www.drupal.org/project/tool) plugins so an operator or a
 governed agent can ask about this module over MCP. It depends on Tool API and
 [MCP Sentinel](https://www.drupal.org/project/mcp_sentinel) and requires Drupal
-11.4 or later; it does not declare Drupal 12 because MCP Sentinel
-has not declared it and Tool API is `^10.5 || ^11`. The base module does not
-depend on either.
+11.4 or later; it does not declare Drupal 12 because Tool API is
+`^10.5 || ^11`. The base module does not depend on either.
 
 | Tool | Returns |
 | --- | --- |

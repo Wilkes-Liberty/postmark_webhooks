@@ -2,7 +2,7 @@
 
 Issue #3621228. Operator steps for a fresh install and for upgrading from
 1.0.0-alpha1 or 1.0.0-alpha2. Install the stable package with
-`composer require drupal/postmark_webhooks:^1.0`.
+`composer require drupal/postmark_webhooks:^1.4`.
 
 The Drupal.org archive is the package under test. Git checkout CI is recorded in
 [integration-verification.md](integration-verification.md) and
@@ -15,7 +15,7 @@ The Drupal.org archive is the package under test. Git checkout CI is recorded in
 2. Require the published package and enable it:
 
    ```sh
-   composer require drupal/postmark_webhooks:^1.0
+   composer require drupal/postmark_webhooks:^1.4
    drush en postmark_webhooks -y
    drush cache:rebuild
    ```
@@ -51,12 +51,13 @@ or re-run updates.
 
 ## Upgrading from 1.0.0
 
-Drupal 11 sites that failed update 10007 on 1.0.0 should install 1.0.1 and
-re-run `drush updatedb`. The update now reads table specifications from
-`hook_schema()` instead of the removed `drupal_get_module_schema()` helper.
+Drupal 11 sites that failed update 10007 on 1.0.0 should install 1.0.1 or
+later and re-run `drush updatedb`. The update now reads table specifications
+from `hook_schema()` instead of the removed `drupal_get_module_schema()`
+helper.
 
 ```sh
-composer require drupal/postmark_webhooks:^1.0
+composer require drupal/postmark_webhooks:^1.4
 drush updatedb -y
 drush cache:rebuild
 ```
@@ -67,10 +68,11 @@ outbox table from `hook_schema()` and do not need a schema change.
 ## Upgrading from 1.0.0-alpha2
 
 Alpha2 sites run update 10007, which creates the empty integration outbox
-table. Enable optional features only after `updatedb` finishes.
+table, and update 10008, which finds nothing to rewrite in it. Enable
+optional features only after `updatedb` finishes.
 
 ```sh
-composer require drupal/postmark_webhooks:^1.0
+composer require drupal/postmark_webhooks:^1.4
 drush updatedb -y
 drush cache:rebuild
 ```
@@ -85,7 +87,7 @@ are idempotent. Batched updates 10002, 10006 and 10008 process 250 rows per
 batch and resume from the last processed row id.
 
 ```sh
-composer require drupal/postmark_webhooks:^1.0
+composer require drupal/postmark_webhooks:^1.4
 drush updatedb -y
 drush cache:rebuild
 ```
@@ -187,11 +189,10 @@ Recipient export streams 250-row pages and is audited. Protect the download.
 
 `tests/fixtures/verify-installation-docs.sh` follows these commands on
 disposable SQLite sites under `/tmp/postmark-*`. It Composer-requires the
-published `^1.0` package, enables the module, rebuilds caches and checks
+published `^1.4` package, enables the module, rebuilds caches and checks
 diagnostics, then repeats from 1.0.0-alpha1 through `drush updatedb` and
-asserts schema version 10007. Do not point it at production. It prints no
+asserts schema version 10008 or later. Do not point it at production. It prints no
 secrets.
 
 A prior walkthrough on Drupal 11.4 / PHP 8.5 / SQLite used published
-1.0.0-alpha2 and finished at schema 10006. After 1.0.0 is on the registry,
-the same script installs `^1.0` and expects 10007.
+1.0.0-alpha2 and finished at schema 10006.

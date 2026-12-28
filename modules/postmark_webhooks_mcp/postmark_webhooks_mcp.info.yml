@@ -2,9 +2,8 @@ name: Postmark Webhooks MCP
 type: module
 description: 'Optional read-only Tool API plugins for health, diagnostics, delivery preview, message timeline, outbox and drift reports, governed by MCP Sentinel.'
 package: Mail
-# Postmark Webhooks declares ^11.4 || ^12. MCP Sentinel does not
-# declare Drupal 12 yet, and Tool API is ^10.5 || ^11, so this submodule
-# cannot either.
+# Postmark Webhooks and MCP Sentinel declare ^11.4 || ^12. Tool API is
+# ^10.5 || ^11, so this submodule cannot declare Drupal 12.
 core_version_requirement: ^11.4
 dependencies:
   - postmark_webhooks:postmark_webhooks
