@@ -129,7 +129,7 @@ jobs:
             echo "- Composer audit block-insecure: \`${{ matrix.audit }}\`"
           } | tee -a "$GITHUB_STEP_SUMMARY"
           composer show --no-ansi drupal/core
-          composer show --no-ansi drupal/core-recommended
+          composer show --no-ansi masterminds/html5
           composer show --no-ansi drush/drush
           if [ -n "$MAILER_CONSTRAINT" ]; then
             composer show --no-ansi drupal/symfony_mailer
