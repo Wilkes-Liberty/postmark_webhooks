@@ -8,6 +8,8 @@ on:
 permissions:
   contents: read
 
+# Drupal.org runs the standard module suite. GitHub adds
+# mailer compatibility, database variations, optional tools and published package checks.
 jobs:
   # Docs-only pull requests skip the Drupal/PHP/DB matrix (DEV-735). The
   # gate is a job-level `if:` so a skipped check still counts as success.
@@ -136,8 +138,6 @@ jobs:
         if: matrix.audit
         working-directory: /tmp/postmark-ci
         run: composer audit --no-interaction --abandoned=report
-      - name: Coding standards
-        run: /tmp/postmark-ci/vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,module,install "$GITHUB_WORKSPACE"
       - name: Start disposable HTTP server
         working-directory: /tmp/postmark-ci/web
         run: |
