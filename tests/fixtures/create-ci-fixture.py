@@ -13,7 +13,10 @@ manifest = {
     'require': {
         'composer/installers': '^2',
         'drush/drush': '^13',
-        'drupal/core-recommended': core,
+        # Not drupal/core-recommended: it pins masterminds/html5 to 2.12,
+        # which Composer blocks over security advisories. drupal/core accepts
+        # the fixed releases. Restore it once core-recommended does too (#61).
+        'drupal/core': core,
         'drupal/core-composer-scaffold': core,
         'drupal/core-dev': core,
     },
