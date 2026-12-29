@@ -7,6 +7,7 @@ namespace Drupal\Tests\postmark_webhooks_mcp\Kernel;
 use Drupal\Core\Session\AnonymousUserSession;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\mcp_sentinel\Plugin\tool\Tool\McpGovernedToolBase;
+use Drupal\Tests\postmark_webhooks_mcp\Traits\McpPrincipalTestTrait;
 use Drupal\Tests\user\Traits\UserCreationTrait;
 use Drupal\tool\Tool\ToolBase;
 use Drupal\user\Entity\Role;
@@ -24,6 +25,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[RunTestsInSeparateProcesses]
 final class PostmarkToolsKernelTest extends KernelTestBase {
 
+  use McpPrincipalTestTrait;
   use UserCreationTrait;
 
   /**
@@ -79,6 +81,7 @@ final class PostmarkToolsKernelTest extends KernelTestBase {
       ->save();
     $this->config('mcp_sentinel.settings')->set('governed_role_fallback', TRUE)->save();
     $this->setUpCurrentUser(['roles' => ['mcp_api']]);
+    $this->setUpMcpPrincipal();
   }
 
   /**
@@ -102,6 +105,26 @@ final class PostmarkToolsKernelTest extends KernelTestBase {
       $denied->execute();
       self::assertFalse($denied->getResultStatus(), $id);
       self::assertEmpty($denied->getResult()->getContextValues(), $id);
+    }
+  }
+
+  /**
+   * MCP Sentinel 3 refuses a tool when the caller is not verified.
+   *
+   * The account, permissions and inputs are ones the other tests succeed
+   * with. Only the principal is missing.
+   */
+  public function testUnverifiedPrincipalIsRefused(): void {
+    if (!$this->sentinelRequiresPrincipal()) {
+      $this->markTestSkipped('MCP Sentinel 2 does not require a principal.');
+    }
+    $this->dropMcpPrincipal();
+    foreach (self::PLAIN_TOOLS as $id) {
+      $tool = $this->tool($id);
+      self::assertTrue($tool->access(), $id);
+      $tool->execute();
+      self::assertFalse($tool->getResultStatus(), $id);
+      self::assertEmpty($tool->getResult()->getContextValues(), $id);
     }
   }
 
