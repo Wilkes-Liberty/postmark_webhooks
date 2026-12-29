@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-29
+
+### Changed
+- Removed duplicate checks from GitHub Actions. Drupal.org runs the shared Drupal checks.
+- The optional MCP submodule supports MCP Sentinel 2.22 or later and 3.x
+  (`>=2.22.0, <4.0.0`), and CI tests both. The tools now
+  require Sentinel's exfiltration-guard service, so a missing guard stops the
+  tool instead of skipping the profile's response-size cap.
+
+### Fixed
+- Test response privacy with Guzzle 8 and check operator forms with the current administration theme.
+- Install and upgrade commands use `^1.4`, and the upgrade steps include update 10008. The Drupal 12 note for the MCP submodule names Tool API as the only blocker (#3650047).
+- CI installs `drupal/core` in place of `drupal/core-recommended`, which pins
+  `masterminds/html5` to a version Composer blocks over security advisories.
+  Advisory blocking stays on. The module is unchanged.
+
 ## [1.4.1] - 2026-12-22
 
 ### Changed
