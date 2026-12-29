@@ -560,8 +560,8 @@ and [server identity](https://postmarkapp.com/developer/api/server-api).
 `postmark_webhooks_mcp` exposes read-only
 [Tool API](https://www.drupal.org/project/tool) plugins so an operator or a
 governed agent can ask about this module over MCP. It depends on Tool API and
-[MCP Sentinel](https://www.drupal.org/project/mcp_sentinel) and requires Drupal
-11.4 or later; it does not declare Drupal 12 because Tool API is
+[MCP Sentinel](https://www.drupal.org/project/mcp_sentinel) 2.22 or later,
+including 3.x, and requires Drupal 11.4 or later; it does not declare Drupal 12 because Tool API is
 `^10.5 || ^11`. The base module does not depend on either.
 
 | Tool | Returns |
@@ -580,6 +580,8 @@ Every tool is read-only and bounded.
   `view postmark suppression`.
 - MCP Sentinel's gates apply first: permission, source readiness, scope, IP
   policy and rate limit. A tool is listed only for an account that can run it.
+- MCP Sentinel 3 also refuses a call without a verified caller. The access token
+  must name an issuer, subject, client and tenant.
 - No tool returns a mailbox or a secret. The delivery preview takes an address
   as input, never returns it, and writes an operator audit row
   (`mcp_delivery_preview`) under the same keyed hash the other operator actions

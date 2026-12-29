@@ -263,6 +263,26 @@ jobs:
           )"
           test "$ran" -ge 10 || { echo "::error::Expected at least 10 MCP tool tests to run, got ${ran}"; exit 1; }
 
+      # MCP Sentinel 3 refuses a governed call without a verified principal, so
+      # a pass on 2.x says nothing about it. One more test runs here than on
+      # 2.x: the refusal without a principal.
+      - name: Optional MCP tools kernel tests on MCP Sentinel 3
+        working-directory: /tmp/postmark-ci
+        run: |
+          set -euo pipefail
+          composer require -W --no-interaction --no-progress 'drupal/mcp_sentinel:^3.0'
+          version="$(composer show --no-ansi --format=json drupal/mcp_sentinel | php -r 'echo json_decode(stream_get_contents(STDIN), TRUE)["versions"][0];')"
+          echo "MCP Sentinel: ${version}"
+          case "${version}" in
+            3.*) ;;
+            *) echo "::error::Expected MCP Sentinel 3, resolved ${version}."; exit 1 ;;
+          esac
+          vendor/bin/phpunit -c web/core --log-junit /tmp/junit-mcp-3.xml \
+            web/modules/contrib/postmark_webhooks/modules/postmark_webhooks_mcp/tests
+          ran="$(python3 -c "import xml.etree.ElementTree as ET; print(sum(1 for c in ET.parse('/tmp/junit-mcp-3.xml').getroot().iter('testcase') if c.find('skipped') is None))")"
+          echo "Ran ${ran} MCP tool tests on MCP Sentinel 3 (floor 11)."
+          test "${ran}" -ge 11 || { echo "::error::Expected at least 11 MCP tool tests to run on MCP Sentinel 3, got ${ran}"; exit 1; }
+
   # Risk-based driver coverage for #3621226. PostgreSQL remains the 5-job
   # kernel matrix above. These jobs run the same suite, including upgrades,
   # concurrent intake, privacy, retention and query-plan assertions.

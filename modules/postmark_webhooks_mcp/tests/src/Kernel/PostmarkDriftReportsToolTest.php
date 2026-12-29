@@ -6,6 +6,7 @@ namespace Drupal\Tests\postmark_webhooks_mcp\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\mcp_sentinel\Plugin\tool\Tool\McpGovernedToolBase;
+use Drupal\Tests\postmark_webhooks_mcp\Traits\McpPrincipalTestTrait;
 use Drupal\Tests\user\Traits\UserCreationTrait;
 use Drupal\tool\Tool\ToolBase;
 use Drupal\user\Entity\Role;
@@ -23,6 +24,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[RunTestsInSeparateProcesses]
 final class PostmarkDriftReportsToolTest extends KernelTestBase {
 
+  use McpPrincipalTestTrait;
   use UserCreationTrait;
 
   /**
@@ -60,6 +62,7 @@ final class PostmarkDriftReportsToolTest extends KernelTestBase {
       ->save();
     $this->config('mcp_sentinel.settings')->set('governed_role_fallback', TRUE)->save();
     $this->setUpCurrentUser(['roles' => ['mcp_api']]);
+    $this->setUpMcpPrincipal();
   }
 
   /**
